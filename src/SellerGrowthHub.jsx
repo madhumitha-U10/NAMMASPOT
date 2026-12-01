@@ -150,7 +150,56 @@ export default function SellerGrowthHub({ seller, products = [], enquiries = [],
   );
 }
 
-export function SellerGrowthSharing({ seller, analytics = null }) {
+export function SellerAnalyticsDashboard({ seller, analytics = null, products = [], enquiries = [], sellerLikes = 0 }) {
+  const totalViews = Number(analytics?.total_views || 0);
+  const uniqueVisitors = Number(analytics?.unique_visitors || 0);
+  const todayViews = Number(analytics?.today_views || 0);
+  const dailyRows = Array.isArray(analytics?.daily) ? analytics.daily : [];
+  const sourceRows = Array.isArray(analytics?.sources) ? analytics.sources : [];
+  const sourceLabels = { direct: "Direct link", whatsapp: "WhatsApp", instagram: "Instagram", qr: "QR code", search: "Search", other: "Other" };
+  const days = Array.from({ length: 14 }, (_, index) => {
+    const date = new Date(); date.setDate(date.getDate() - (13 - index));
+    const key = date.toISOString().slice(0, 10);
+    const row = dailyRows.find(item => String(item.date).slice(0, 10) === key);
+    return { key, label: date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }), views: Number(row?.views || 0) };
+  });
+  const max = Math.max(1, ...days.map(day => day.views));
+  const points = days.map((day, index) => ({ ...day, x: 38 + index * (704 / 13), y: 154 - (day.views / max) * 116 }));
+  const line = points.map(point => point.x + "," + point.y).join(" ");
+  const area = "38,154 " + line + " 742,154";
+  const newEnquiries = enquiries.filter(item => ["new", "pending"].includes(formatStatus(item.status))).length;
+  const available = products.filter(item => item.available !== false).length;
+  return <section className="ns-analytics-page">
+    <header className="ns-analytics-heading"><div><span className="eyebrow">BUSINESS PERFORMANCE</span><h2>Your business insights</h2><p>Understand how customers discover and explore your NammaSpot catalogue.</p></div><span className="ns-analytics-period">Last 30 days</span></header>
+    <div className="ns-analytics-kpis">
+      <article><span><Eye size={15}/> Page visits</span><strong>{totalViews.toLocaleString("en-IN")}</strong><small>{todayViews.toLocaleString("en-IN")} today</small></article>
+      <article><span><Users size={15}/> Unique visitors</span><strong>{uniqueVisitors.toLocaleString("en-IN")}</strong><small>Estimated browsers</small></article>
+      <article><span><MessageCircle size={15}/> New enquiries</span><strong>{newEnquiries.toLocaleString("en-IN")}</strong><small>Need your attention</small></article>
+      <article><span><Heart size={15}/> Shop likes</span><strong>{Number(sellerLikes || 0).toLocaleString("en-IN")}</strong><small>People who liked your shop</small></article>
+    </div>
+    <article className="ns-analytics-chart-card">
+      <div className="ns-analytics-chart-head"><div><span className="eyebrow">VISIBILITY TREND</span><h3>Catalogue visits</h3><p>Daily visits over the last 14 days</p></div><div className="ns-analytics-chart-total"><strong>{totalViews.toLocaleString("en-IN")}</strong><small>Total visits · 30 days</small></div></div>
+      <div className="ns-analytics-chart" role="img" aria-label={"Daily catalogue visits: " + days.map(day => day.label + " " + day.views).join(", ")}>
+        <div className="ns-analytics-y-labels"><span>{max}</span><span>{Math.round(max * .66)}</span><span>{Math.round(max * .33)}</span><span>0</span></div>
+        <svg viewBox="0 0 780 180" preserveAspectRatio="none" aria-hidden="true">
+          {[38,76,115,154].map(y => <line key={y} x1="38" y1={y} x2="742" y2={y} className="ns-analytics-gridline"/>)}
+          <defs><linearGradient id="nsAnalyticsArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#8c2635" stopOpacity=".22"/><stop offset="100%" stopColor="#8c2635" stopOpacity="0"/></linearGradient></defs>
+          <polygon points={area} fill="url(#nsAnalyticsArea)"/>
+          <polyline points={line} className="ns-analytics-line"/>
+          {points.map(point => <circle key={point.key} cx={point.x} cy={point.y} r="3.3" className="ns-analytics-point"><title>{point.label}: {point.views} visits</title></circle>)}
+        </svg>
+        <div className="ns-analytics-x-labels">{points.filter((point,index)=>index%2===0).map(point=><span key={point.key}>{point.label}</span>)}</div>
+      </div>
+      {analytics === null ? <p className="ns-growth-empty-note">Analytics could not load. Refresh the dashboard to try again.</p> : totalViews === 0 ? <p className="ns-growth-empty-note">No catalogue visits recorded yet. Share your shop link or QR code to start building visibility.</p> : <p className="ns-analytics-footnote"><Activity size={14}/> Visits are counted after the analytics feature became available. Older visits may not be included.</p>}
+    </article>
+    <div className="ns-analytics-bottom">
+      <article className="ns-analytics-detail"><span className="eyebrow">DISCOVERY CHANNELS</span><h3>How customers found you</h3>{sourceRows.length ? <div className="ns-analytics-source-list">{sourceRows.map(item=><div key={item.source}><span>{sourceLabels[item.source] || "Other"}</span><strong>{Number(item.views || 0).toLocaleString("en-IN")}</strong></div>)}</div> : <p className="ns-growth-empty-note">Channel information will appear when visits include a tracked source such as WhatsApp, Instagram or QR.</p>}</article>
+      <article className="ns-analytics-detail"><span className="eyebrow">CATALOGUE HEALTH</span><h3>Keep your shop ready</h3><div className="ns-analytics-health-row"><span>Catalogue products</span><strong>{products.length}</strong></div><div className="ns-analytics-health-row"><span>Available products</span><strong>{available}</strong></div><div className="ns-analytics-health-row"><span>New enquiries</span><strong>{newEnquiries}</strong></div><p className="ns-growth-empty-note">Keep photos, prices and availability up to date for a better customer experience.</p></article>
+    </div>
+  </section>;
+}
+
+export function SellerGrowthSharing({ seller }) {
   const [notice, setNotice] = useState("");
   const publicUrl = typeof window !== "undefined" && seller?.slug ? window.location.origin + "/s/" + seller.slug : "";
   const qrUrl = publicUrl ? publicUrl + "?source=qr" : "";
@@ -214,18 +263,6 @@ export function SellerGrowthSharing({ seller, analytics = null }) {
 
   return (
     <section className="ns-growth-share">
-      <article className="ns-growth-panel ns-growth-analytics">
-        <div className="ns-growth-panel-head"><div><span className="eyebrow">CUSTOMER ACTIVITY</span><h3>People visiting your page</h3></div><span className="ns-growth-range">Last 30 days</span></div>
-        <div className="ns-growth-metrics" aria-label="Customer visit summary">
-          <article className="ns-growth-metric"><span><Eye size={17}/> Page visits</span><strong>{totalViews}</strong><small>{todayViews} today</small></article>
-          <article className="ns-growth-metric"><span><Users size={17}/> Unique visitors</span><strong>{uniqueVisitors}</strong><small>Estimated browsers</small></article>
-        </div>
-        <div className="ns-growth-chart" role="img" aria-label="Seller page visits over the last seven days">
-          {recentDays.map(day=><div className="ns-growth-chart-day" key={day.key}><strong>{day.views}</strong><span className="ns-growth-chart-track"><i style={{height:(day.views?Math.max(8,day.views/dailyMax*100):3)+"%"}}/></span><small>{day.label}</small></div>)}
-        </div>
-        {analytics===null ? <p className="ns-growth-empty-note">Customer analytics could not load just now. Refresh the dashboard to try again.</p> : !totalViews ? <p className="ns-growth-empty-note">No visits recorded yet. Share your QR code or catalogue link to start seeing activity.</p> : null}
-        {sourceRows.length>0&&<div className="ns-growth-sources"><strong>How customers found you</strong>{sourceRows.map(item=><span key={item.source}>{sourceLabels[item.source]||"Other"} <b>{Number(item.views||0)}</b></span>)}</div>}
-      </article>
       <div className="ns-growth-share-intro"><span className="eyebrow">GET DISCOVERED</span><h2>Take your catalogue everywhere.</h2><p>Share your NammaSpot link online or display this QR code at your shop, stall, packaging or business card.</p></div>
       <div className="ns-growth-share-card">
         <div className="ns-growth-qr" id="nammaspot-growth-qr"><QRCodeSVG value={qrUrl || "https://nammaspot.vercel.app"} size={190} level="H" includeMargin/></div>

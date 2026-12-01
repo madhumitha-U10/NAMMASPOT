@@ -141,20 +141,6 @@ export function SellerGrowthSharing({ seller }) {
   const instagramUrl = publicUrl ? publicUrl + "?source=instagram" : "";
   const businessName = seller?.business_name || seller?.name || "My business";
   const shareText = "Discover " + businessName + " on NammaSpot. Browse the catalogue here: " + whatsappShareUrl;
-  const totalViews = Number(analytics?.total_views || 0);
-  const uniqueVisitors = Number(analytics?.unique_visitors || 0);
-  const todayViews = Number(analytics?.today_views || 0);
-  const dailyRows = Array.isArray(analytics?.daily) ? analytics.daily : [];
-  const dailyMax = Math.max(1, ...dailyRows.map(item => Number(item.views || 0)));
-  const recentDays = Array.from({length:7},(_,index)=>{
-    const date=new Date();
-    date.setDate(date.getDate()-(6-index));
-    const key=date.toISOString().slice(0,10);
-    const row=dailyRows.find(item=>String(item.date).slice(0,10)===key);
-    return {key,label:date.toLocaleDateString("en-IN",{weekday:"short"}),views:Number(row?.views||0)};
-  });
-  const sourceLabels={direct:"Direct link",whatsapp:"WhatsApp",instagram:"Instagram",qr:"QR code",search:"Search",other:"Other"};
-  const sourceRows=Array.isArray(analytics?.sources)?analytics.sources:[];
 
   const copyLink = async () => {
     try {

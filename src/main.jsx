@@ -679,7 +679,7 @@ function SellerPage({ go, slug, saved, toggleSave }) {
       "@type":"LocalBusiness",
       name: state.data.name,
       description: state.data.description,
-      address: { "@type":"PostalAddress", addressLocality: state.data.city || state.data.location || "Chennai", addressRegion:"Tamil Nadu", addressCountry:"IN" },
+      address: { "@type":"PostalAddress", addressLocality: state.data.city || state.data.location || undefined, addressRegion:"Tamil Nadu", addressCountry:"IN" },
       url: location.origin + "/s/" + state.data.slug,
       telephone: state.data.phone || undefined,
     });
@@ -1178,7 +1178,7 @@ function DashboardPage({ go }) {
 function ProfileEditor({ seller,categories,onSaved }) {
   const [data,setData] = useState({
     business_name:seller.business_name, owner_name:seller.owner_name, category_id:seller.category_id || "",
-    location:seller.location || "", location_url:seller.location_url || "", city:seller.city || "Chennai",
+    location:seller.location || "", location_url:seller.location_url || "", city:seller.city || "",
     description:seller.description || "", contact:seller.phone || "", whatsapp_phone:seller.whatsapp_phone || "",
     instagram_handle:instagramHandle(seller.instagram_url || ""), opening_time:seller.opening_time || "", closing_time:seller.closing_time || "",
     profile_image_url:seller.profile_image_url || ""
@@ -2364,7 +2364,7 @@ function MobileBottomNav({ path,go,profile }) {
       <button className={normalizedPath.startsWith("/categories")?"active":""} aria-current={normalizedPath.startsWith("/categories")?"page":undefined} onClick={()=>{setMoreOpen(false);go("/categories")}}>
         <span className="mobile-nav-icon"><Grid2X2 size={20}/></span><span className="mobile-nav-label">Category</span>
       </button>
-      <button className={isNearby?"active":""} aria-current={isNearby?"page":undefined} onClick={()=>{setMoreOpen(false);go("/explore?near=Chennai")}}>
+      <button className={isNearby?"active":""} aria-current={isNearby?"page":undefined} onClick={()=>{setMoreOpen(false);go("/explore")}}>
         <span className="mobile-nav-icon"><MapPin size={20}/></span><span className="mobile-nav-label">Nearby</span>
       </button>
       <button className={normalizedPath.startsWith("/saved")?"active":""} aria-current={normalizedPath.startsWith("/saved")?"page":undefined} onClick={()=>{setMoreOpen(false);go("/saved")}}>

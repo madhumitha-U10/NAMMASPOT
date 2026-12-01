@@ -1012,7 +1012,7 @@ function RegisterPage({ go }) {
         <ChevronRight size={18} aria-hidden="true"/>
         <div className="signup-step"><span>2</span><div><strong>Add your business</strong><small>Tell customers what you offer</small></div></div>
         <ChevronRight size={18} aria-hidden="true"/>
-        <div className="signup-step"><span>3</span><div><strong>Get approved</strong><small>Admin reviews before you go public</small></div></div>
+        <div className="signup-step"><span>3</span><div><strong>Get approved</strong><small>Admin reviews within 1–24 hours</small></div></div>
       </div>
 
       <div className="signup-before-card">
@@ -1091,7 +1091,6 @@ function RegisterPage({ go }) {
 function RegistrationStatusPage({ go }) {
   const [seller,setSeller] = useState(null);
   const [state,setState] = useState({loading:true,error:""});
-  const [lastStatus,setLastStatus] = useState("");
   useEffect(() => {
     let active = true;
     let timer;
@@ -1104,7 +1103,7 @@ function RegistrationStatusPage({ go }) {
         if (!active) return;
         setSeller(current);
         setState({loading:false,error:""});
-        if (current.verification_status === "approved" && lastStatus !== "approved") {
+        if (current.verification_status === "approved") {
           const key = "nammaspot-approval-notified-" + current.id;
           if (!sessionStorage.getItem(key)) {
             sessionStorage.setItem(key,"1");
@@ -1112,9 +1111,6 @@ function RegistrationStatusPage({ go }) {
               new Notification("Your NammaSpot seller account is approved!", { body:"Your seller profile is ready. You can now sign in and manage your catalogue." });
             }
           }
-          setLastStatus("approved");
-        } else if (current.verification_status !== lastStatus) {
-          setLastStatus(current.verification_status || "pending");
         }
       } catch (error) {
         if (active) setState({loading:false,error:friendlyError(error)});
@@ -1125,7 +1121,7 @@ function RegistrationStatusPage({ go }) {
     const onFocus = () => load();
     window.addEventListener("focus",onFocus);
     return () => { active=false; window.clearInterval(timer); window.removeEventListener("focus",onFocus); };
-  }, [go,lastStatus]);
+  }, []);
   const enableBrowserAlerts = async () => {
     if ("Notification" in window && Notification.permission === "default") {
       const permission = await Notification.requestPermission();
@@ -1145,7 +1141,7 @@ function RegistrationStatusPage({ go }) {
         <h2>{approved?"Your seller account is approved":rejected?"Application needs an update":"Your application is under review"}</h2>
         <span className={"status-pill "+status}>{status==="approved"?"Approved":status==="rejected"?"Needs changes":status==="suspended"?"Suspended":"Pending approval"}</span>
         <div className="status-id"><small>NammaSpot ID</small><strong>{seller?.nammaspot_id || "—"}</strong></div>
-        <p>{approved?"Congratulations! Your seller account is approved. You can now open your seller dashboard and publish your catalogue.":rejected?"Your application was not approved. Please contact NammaSpot support for the next steps.": "Our admin team is reviewing your business details. Approval usually takes 1–24 hours. Your public seller profile will remain hidden until approval."}</p>
+        <p>{approved?"Congratulations! Your seller account is approved. You can now open your seller dashboard and publish your catalogue.":rejected?"Your application was not approved. Please contact NammaSpot support for the next steps.": "Our admin team is reviewing your business details. Approval takes 1–24 hours. Your public seller profile remains hidden until approval."}</p>
         {!approved && !rejected && <div className="status-timeline"><span className="done">Application submitted</span><span className="current">Admin review in progress</span><span>Seller account approved</span></div>}
         {approved ? <button className="primary-button full-button" onClick={()=>go("/dashboard")}><LayoutDashboard size={17}/> Open seller dashboard</button> : <button className="secondary-button full-button" onClick={()=>window.location.reload()}><Clock size={17}/> Refresh status</button>}
         {!approved && !rejected && "Notification" in window && Notification.permission !== "granted" && <button className="secondary-button full-button" onClick={enableBrowserAlerts}><Bell size={17}/> Enable browser approval notification</button>}

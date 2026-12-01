@@ -211,6 +211,7 @@ function App() {
       saved: ["Saved Sellers · NammaSpot", "Your saved sellers on NammaSpot."],
       login: ["Seller Login · NammaSpot", "Sign in to manage your NammaSpot seller account."],
       register: ["Create Seller Account · NammaSpot", "Create a NammaSpot seller account and publish your business catalogue after approval."],
+      "registration-status": ["Seller Application Status · NammaSpot", "Check your NammaSpot seller account approval status."],
       dashboard: ["Seller Dashboard · NammaSpot", "Manage your NammaSpot business profile, catalogue and enquiries."],
       "admin-login": ["Admin Login · NammaSpot", "Authorized NammaSpot administration access."],
       "admin-dashboard": ["Admin Console · NammaSpot", "Authorized NammaSpot administration console."],
@@ -1079,7 +1080,7 @@ function RegisterPage({ go }) {
               <label>Instagram ID <span className="optional">(optional)</span><input type="text" value={data.instagram} onChange={e=>setData({...data,instagram:e.target.value})} placeholder="@yourbusiness or Instagram profile URL" autoCapitalize="none" autoCorrect="off"/><small>Customers can tap the Instagram icon on your public profile to visit this account.</small></label>
             </div><label>Short business description<textarea value={data.description} onChange={e=>setData({...data,description:e.target.value})} maxLength={300} placeholder="What do you sell or offer?"/></label></details>
 
-            <div className="signup-approval-card"><ShieldCheck size={18}/><div><strong>What happens after you submit?</strong><ol><li>Your account is created.</li><li>Your seller profile stays hidden while it is <b>pending approval</b>.</li><li>After NammaSpot admin approval, your NammaSpot seller profile can go public.</li></ol></div></div>
+            <div className="signup-approval-card"><ShieldCheck size={18}/><div><strong>What happens after you submit?</strong><p className="signup-eta-note">Our admin team usually reviews applications within 1–24 hours.</p><ol><li>Your account is created.</li><li>Your seller profile stays hidden while it is <b>pending approval</b>.</li><li>After NammaSpot admin approval, your NammaSpot seller profile can go public.</li></ol></div></div>
 
             {state.error && <div className="inline-error" role="alert"><AlertCircle size={17}/>{state.error}</div>}
             <div className="button-row signup-actions"><button type="button" className="secondary-button" onClick={()=>setStep(1)}><ArrowLeft size={17}/> Back</button><button className="primary-button" disabled={state.loading||!businessReady}>{state.loading ? "Creating your seller account…" : <><Plus size={18}/> Create seller account</>}</button></div>

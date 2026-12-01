@@ -9,20 +9,22 @@ function pass(p:string,id:string,name:string){if(p.length<10)throw Error("Passwo
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  try{
-  const b=await req.json(); const business=txt(b.business,160), owner=txt(b.owner,120), p=phone(b.phone), w=phone(b.whatsapp), loc=txt(b.location,240), id=txt(b.nammaspotId,40).toUpperCase().replace(/[^A-Z0-9_-]/g,""), password=String(b.password??"");
+  const b=await req.json(); const business=txt(b.business,160), owner=txt(b.owner,120), p=phone(b.phone), w=phone(b.whatsapp), loc=txt(b.location,240), password=String(b.password??"");
   if(!business)throw Error("Enter your business name.");
   if(!owner)throw Error("Enter your name.");
   if(!p||p.replace(/\D/g,"").length<10)throw Error("Enter a valid business phone number.");
   if(!w||w.replace(/\D/g,"").length<10)throw Error("Enter a valid WhatsApp number.");
   if(!loc)throw Error("Enter your business location (area, town or city).");
-  if(!/^NS-[A-Z0-9_-]{6,20}$/.test(id))throw Error("Choose a valid NammaSpot ID such as NS-000001.");
-  pass(password,id,owner||business);
+  pass(password,"",owner||business);
   const url=Deno.env.get("SUPABASE_URL"), key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"); if(!url||!key)throw Error("Seller registration service is not configured.");
   const admin=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}});
   const ip=req.headers.get("cf-connecting-ip")||req.headers.get("x-real-ip")||req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"unknown";
-  const rate=await admin.rpc("check_seller_registration_rate_limit",{p_ip_hash:await sha256(ip),p_phone_hash:await sha256(p),p_id_hash:await sha256(id.toLowerCase())});
+  const rate=await admin.rpc("check_seller_registration_rate_limit",{p_ip_hash:await sha256(ip),p_phone_hash:await sha256(p),p_id_hash:await sha256("automatic-ns-id:"+p)});
   if(rate.error)throw Error("Registration is temporarily unavailable. Please try again later.");
   if(rate.data!==true)return new Response(JSON.stringify({ok:false,error:"Too many registration attempts. Please try again later."}),{status:429,headers:{...cors,"Content-Type":"application/json"}});
+  const allocated=await admin.rpc("allocate_nammaspot_id");
+  if(allocated.error||!allocated.data)throw Error("Could not generate your NammaSpot ID. Please try again.");
+  const id=String(allocated.data).toUpperCase();
   const email=id.toLowerCase()+"@accounts.nammaspot.internal";
   const users=await admin.auth.admin.listUsers({page:1,perPage:1000});
   if(users.data?.users?.some((u:any)=>u.email?.toLowerCase()===email))throw Error("That NammaSpot ID is already in use. Please choose another ID.");

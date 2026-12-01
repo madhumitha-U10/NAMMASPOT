@@ -284,6 +284,7 @@ function App() {
       {route === "saved" && <SavedPage go={go} saved={saved} toggleSave={toggleSave}/>}
       {route === "login" && <LoginPage go={go} onSignedIn={(next) => setProfile(next)} />}
       {route === "register" && <RegisterPage go={go}/>}
+      {route === "registration-status" && <RegistrationStatusPage go={go}/> }
       {route === "dashboard" && <DashboardPage go={go} profile={profile}/>}
       {route === "admin-login" && <AdminLoginPage go={go} onSignedIn={(next) => setProfile(next)} />}
       {route === "admin-dashboard" && <AdminPage go={go}/>}
@@ -306,6 +307,7 @@ function getRoute(path) {
   if (path.startsWith("/saved")) return "saved";
   if (path.startsWith("/login")) return "login";
   if (path === "/register") return "register";
+  if (path.startsWith("/registration-status")) return "registration-status";
   if (path.startsWith("/dashboard/website")) return "website-editor";
   if (path.startsWith("/dashboard/website")) return "website-editor";
   if (path.startsWith("/dashboard/website")) return "website-editor";
@@ -985,9 +987,8 @@ function RegisterPage({ go }) {
     try {
       const result = await startSellerRegistration({...data, instagram: instagramProfileUrl(data.instagram)});
       const seller = await getMySeller();
-      await signOut();
       const assignedId = seller?.nammaspot_id || result.nammaspotId;
-      setState({loading:false,error:"",success:"Your seller account has been created and sent for admin approval.",nammaspotId:assignedId});
+      setState({loading:false,error:"",success:"Your seller account has been submitted for review.",nammaspotId:assignedId});
     } catch (error) {
       setState({loading:false,error:friendlyError(error),success:"",nammaspotId:""});
     }
@@ -1018,11 +1019,12 @@ function RegisterPage({ go }) {
       {state.success ? (
         <section className="seller-form signup-success-card">
           <CheckCircle size={34}/>
-          <h2>Account created</h2>
+          <h2>Registration submitted!</h2>
           <p role="status" aria-live="polite">{state.success}</p>
+          <div className="signup-review-time"><Clock size={18}/><span><strong>Approval usually takes 1–24 hours.</strong><small>Your seller profile stays private until the NammaSpot admin approves it.</small></span></div>
           <div className="created-id"><span>Your NammaSpot ID</span><strong>{String(state.nammaspotId || "").toLowerCase()}</strong></div>
           <p className="muted-note">Save this ID. You will use it with your password every time you sign in. Your ID is shown in lowercase here; use the same ID when you log in.</p>
-          <div className="button-row"><button className="primary-button" onClick={()=>go("/login")}><LogIn size={17}/> Go to seller login</button><button className="secondary-button" onClick={()=>go("/")}><Home size={17}/> Back to home</button></div>
+          <div className="button-row"><button className="primary-button" onClick={()=>go("/registration-status")}><Clock size={17}/> Track approval status</button><button className="secondary-button" onClick={()=>go("/")}><Home size={17}/> Back to home</button></div>
         </section>
       ) : (
         <form className="seller-form signup-form" onSubmit={submit} noValidate>
@@ -1082,6 +1084,73 @@ function RegisterPage({ go }) {
     </main>
   );
 }
+function RegistrationStatusPage({ go }) {
+  const [seller,setSeller] = useState(null);
+  const [state,setState] = useState({loading:true,error:""});
+  const [lastStatus,setLastStatus] = useState("");
+  useEffect(() => {
+    let active = true;
+    let timer;
+    const load = async () => {
+      try {
+        const profile = await getCurrentProfile();
+        if (!profile || profile.role !== "seller") { if(active) go("/login"); return; }
+        const current = await getMySeller();
+        if (!current) throw new Error("We could not find your seller application.");
+        if (!active) return;
+        setSeller(current);
+        setState({loading:false,error:""});
+        if (current.verification_status === "approved" && lastStatus !== "approved") {
+          const key = "nammaspot-approval-notified-" + current.id;
+          if (!sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key,"1");
+            if ("Notification" in window && Notification.permission === "granted") {
+              new Notification("Your NammaSpot seller account is approved!", { body:"Your seller profile is ready. You can now sign in and manage your catalogue." });
+            }
+          }
+          setLastStatus("approved");
+        } else if (current.verification_status !== lastStatus) {
+          setLastStatus(current.verification_status || "pending");
+        }
+      } catch (error) {
+        if (active) setState({loading:false,error:friendlyError(error)});
+      }
+    };
+    load();
+    timer = window.setInterval(load,20000);
+    const onFocus = () => load();
+    window.addEventListener("focus",onFocus);
+    return () => { active=false; window.clearInterval(timer); window.removeEventListener("focus",onFocus); };
+  }, [go,lastStatus]);
+  const enableBrowserAlerts = async () => {
+    if ("Notification" in window && Notification.permission === "default") {
+      const permission = await Notification.requestPermission();
+      if (permission === "granted") setState(s=>({...s,error:"Browser notifications are enabled for this site."}));
+      else setState(s=>({...s,error:"Browser notifications are off. You can still check your approval status here."}));
+    }
+  };
+  const status = seller?.verification_status || "pending";
+  const approved = status === "approved";
+  const rejected = status === "rejected";
+  return <main className="page form-page narrow registration-status-page">
+    <button className="back-button" onClick={()=>go("/") }><ArrowLeft size={17}/> Home</button>
+    <div className="page-title"><div className="eyebrow">SELLER APPLICATION</div><h1>Application status</h1><p>Check the latest review status of your NammaSpot seller account.</p></div>
+    <section className="seller-form status-card">
+      {state.loading ? <p>Checking your application status…</p> : state.error && !seller ? <div className="inline-error" role="alert">{state.error}<button className="secondary-button" onClick={()=>go("/login")}>Sign in again</button></div> : <>
+        <div className={"status-icon "+(approved?"approved":rejected?"rejected":"pending")}><{approved?"CheckCircle":rejected?"AlertCircle":"Clock"} size={30}/></div>
+        <h2>{approved?"Your seller account is approved":rejected?"Application needs an update":"Your application is under review"}</h2>
+        <span className={"status-pill "+status}>{status==="approved"?"Approved":status==="rejected"?"Needs changes":status==="suspended"?"Suspended":"Pending approval"}</span>
+        <div className="status-id"><small>NammaSpot ID</small><strong>{seller?.nammaspot_id || "—"}</strong></div>
+        <p>{approved?"Congratulations! Your seller account is approved. You can now open your seller dashboard and publish your catalogue.":rejected?"Your application was not approved. Please contact NammaSpot support for the next steps.": "Our admin team is reviewing your business details. Approval usually takes 1–24 hours. Your public seller profile will remain hidden until approval."}</p>
+        {!approved && !rejected && <div className="status-timeline"><span className="done">Application submitted</span><span className="current">Admin review in progress</span><span>Seller account approved</span></div>}
+        {approved ? <button className="primary-button full-button" onClick={()=>go("/dashboard")}><LayoutDashboard size={17}/> Open seller dashboard</button> : <button className="secondary-button full-button" onClick={load}><Clock size={17}/> Refresh status</button>}
+        {!approved && !rejected && "Notification" in window && Notification.permission !== "granted" && <button className="secondary-button full-button" onClick={enableBrowserAlerts}><Bell size={17}/> Enable browser approval notification</button>}
+        <small className="muted-note">This page checks for status updates automatically while it is open. You can also return here after signing in.</small>
+      </>}
+    </section>
+  </main>;
+}
+
 function LoginPage({ go, onSignedIn }) {
   const [data,setData] = useState({nammaspotId:"",password:""});
   const [state,setState] = useState({loading:false,error:""});
@@ -1095,12 +1164,9 @@ function LoginPage({ go, onSignedIn }) {
       const profile = await getCurrentProfile();
       if (!profile || profile.role !== "seller") throw new Error("Seller profile not found.");
       const seller = await getMySeller();
-      if (seller?.verification_status !== "approved") {
-        await signOut();
-        throw new Error("Your seller account is pending admin approval.");
-      }
       onSignedIn(profile);
-      go("/dashboard");
+      if (seller?.verification_status === "approved") go("/dashboard");
+      else go("/registration-status");
     } catch (error) {
       setState({loading:false,error:friendlyError(error)});
     }

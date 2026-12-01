@@ -7,145 +7,79 @@ function formatStatus(value) {
 }
 
 export default function SellerGrowthHub({ seller, products = [], enquiries = [], analytics = null, sellerLikes = 0, onNavigate }) {
-  const [notice, setNotice] = useState("");
-  const publicUrl = typeof window !== "undefined" && seller?.slug
-    ? window.location.origin + "/s/" + seller.slug
-    : "";
-
-
-  const metrics = useMemo(() => {
-    const newEnquiries = enquiries.filter((item) => ["new", "pending"].includes(formatStatus(item.status))).length;
-    const replied = enquiries.filter((item) => ["replied", "responded"].includes(formatStatus(item.status))).length;
-    const available = products.filter((item) => item.available !== false).length;
-    return { newEnquiries, replied, available };
-  }, [products, enquiries]);
-
-  const profileTasks = [
-    ["Business description", Boolean(seller?.description?.trim())],
-    ["Business location", Boolean(seller?.location?.trim() || seller?.city?.trim())],
-    ["Contact number", Boolean(seller?.phone?.trim())],
-    ["WhatsApp number", Boolean(seller?.whatsapp_phone?.trim())],
-    ["Business photo or logo", Boolean(seller?.profile_image_url)],
-    ["At least 3 catalogue items", products.length >= 3],
-  ];
-  const completed = profileTasks.filter(([, done]) => done).length;
-  const completion = Math.round((completed / profileTasks.length) * 100);
   const totalViews = Number(analytics?.total_views || 0);
   const uniqueVisitors = Number(analytics?.unique_visitors || 0);
-  const todayViews = Number(analytics?.today_views || 0);
+  const newEnquiries = enquiries.filter((item) => ["new", "pending"].includes(formatStatus(item.status))).length;
+  const available = products.filter((item) => item.available !== false).length;
   const dailyRows = Array.isArray(analytics?.daily) ? analytics.daily : [];
-  const dailyMax = Math.max(1, ...dailyRows.map((item) => Number(item.views || 0)));
-  const recentDays = Array.from({ length: 7 }, (_, index) => {
+  const days = Array.from({ length: 14 }, (_, index) => {
     const date = new Date();
-    date.setDate(date.getDate() - (6 - index));
+    date.setDate(date.getDate() - (13 - index));
     const key = date.toISOString().slice(0, 10);
     const row = dailyRows.find((item) => String(item.date).slice(0, 10) === key);
-    return { key, label: date.toLocaleDateString("en-IN", { weekday: "short" }), views: Number(row?.views || 0) };
+    return { key, label: date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }), short: date.toLocaleDateString("en-IN", { weekday: "short" }), views: Number(row?.views || 0) };
   });
-  const chartPoints = recentDays.map((day, index) => ({
-    ...day,
-    x: 24 + index * (652 / 6),
-    y: 140 - (day.views / dailyMax) * 112
-  }));
-  const chartLine = chartPoints.map((point) => point.x + "," + point.y).join(" ");
-  const chartArea = "24,140 " + chartLine + " 676,140";
-  const sourceLabels = { direct: "Direct link", whatsapp: "WhatsApp", instagram: "Instagram", qr: "QR code", search: "Search", other: "Other" };
-  const sourceRows = Array.isArray(analytics?.sources) ? analytics.sources : [];
-
-  const copyLink = async () => {
-    if (!publicUrl) return;
-    try {
-      await navigator.clipboard.writeText(publicUrl);
-      setNotice("Your catalogue link has been copied.");
-    } catch {
-      setNotice("Copy is unavailable in this browser. Select and copy the catalogue link below.");
-    }
-  };
-
-  const shareWhatsApp = () => {
-    if (!publicUrl) return;
-    const message = "Explore " + (seller?.business_name || seller?.name || "my business") + " on NammaSpot: " + publicUrl;
-    window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
-  };
-
-  const downloadQr = () => {
-    const svg = document.querySelector("#nammaspot-seller-qr svg");
-    if (!svg) {
-      setNotice("QR code is still loading. Please try again.");
-      return;
-    }
-    const serialized = new XMLSerializer().serializeToString(svg);
-    const blob = new Blob([serialized], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "nammaspot-catalogue-qr.svg";
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    URL.revokeObjectURL(url);
-    setNotice("QR code downloaded. You can print it or add it to your shop display.");
-  };
+  const max = Math.max(1, ...days.map((day) => day.views));
+  const points = days.map((day, index) => ({ ...day, x: 34 + index * (712 / 13), y: 142 - (day.views / max) * 108 }));
+  const line = points.map((point) => point.x + "," + point.y).join(" ");
+  const area = "34,142 " + line + " 746,142";
+  const profileTasks = [
+    Boolean(seller?.description?.trim()),
+    Boolean(seller?.location?.trim() || seller?.city?.trim()),
+    Boolean(seller?.phone?.trim()),
+    Boolean(seller?.whatsapp_phone?.trim()),
+    Boolean(seller?.profile_image_url),
+    products.length >= 3
+  ];
+  const completion = Math.round((profileTasks.filter(Boolean).length / profileTasks.length) * 100);
 
   return (
-    <section className="ns-growth-hub">
-      {notice && <div className="ns-growth-notice" role="status">{notice}<button type="button" onClick={() => setNotice("")} aria-label="Dismiss message">×</button></div>}
-      <div className="ns-growth-welcome">
-        <div>
-          <span className="eyebrow">YOUR BUSINESS AT A GLANCE</span>
-          <h2>Welcome, {seller?.owner_name || seller?.business_name || "seller"}.</h2>
-          <p>Here are a few simple ways to keep your NammaSpot catalogue useful and easy to discover.</p>
-        </div>
-        <span className="ns-growth-welcome-icon"><Sparkles size={23}/></span>
+    <section className="ns-growth-hub ns-overview-v2">
+      <div className="ns-overview-welcome">
+        <div><span className="eyebrow">SHOP OVERVIEW</span><h2>Your shop at a glance</h2><p>Track customer interest and manage the next important step.</p></div>
+        <button type="button" className="ns-overview-view-shop" onClick={() => onNavigate("sharing")}><Share2 size={15}/> Share your shop</button>
       </div>
 
-      <div className="ns-growth-metrics" aria-label="Seller activity summary">
-        <article className="ns-growth-metric"><span><Heart size={17}/> Shop likes</span><strong>{Number(sellerLikes || 0).toLocaleString("en-IN")}</strong><small>People who appreciate your shop</small></article>
-        <article className="ns-growth-metric"><span><Eye size={17}/> Page visits · 30 days</span><strong>{totalViews}</strong><small>{todayViews} today</small></article>
-        <article className="ns-growth-metric"><span><Users size={17}/> Visitors · 30 days</span><strong>{uniqueVisitors}</strong><small>Estimated unique browsers</small></article>
-        <article className="ns-growth-metric"><span><Package size={17}/> Catalogue items</span><strong>{products.length}</strong><small>{metrics.available} currently available</small></article>
-        <article className="ns-growth-metric"><span><MessageCircle size={17}/> Enquiries</span><strong>{enquiries.length}</strong><small>{metrics.newEnquiries} need your attention</small></article>
-        <article className="ns-growth-metric"><span><CheckCircle2 size={17}/> Replied</span><strong>{metrics.replied}</strong><small>Marked as replied</small></article>
+      <div className="ns-overview-metrics" aria-label="Business summary">
+        <article><span><Eye size={15}/> Catalogue visits</span><strong>{totalViews.toLocaleString("en-IN")}</strong><small>Last 30 days</small></article>
+        <article><span><Users size={15}/> Visitors</span><strong>{uniqueVisitors.toLocaleString("en-IN")}</strong><small>Estimated unique browsers</small></article>
+        <article><span><MessageCircle size={15}/> New enquiries</span><strong>{newEnquiries.toLocaleString("en-IN")}</strong><small>Waiting for your reply</small></article>
+        <article><span><Package size={15}/> Catalogue items</span><strong>{products.length.toLocaleString("en-IN")}</strong><small>{available} currently available</small></article>
       </div>
-      <p className="ns-growth-data-note"><Activity size={14}/> Visits start counting after this update. A browser is counted once per seller every 30 minutes; older visits are not available.</p>
-      <article className="ns-growth-panel ns-growth-analytics">
-        <div className="ns-growth-panel-head"><div><span className="eyebrow">CUSTOMER ACTIVITY</span><h3>People visiting your page</h3></div><span className="ns-growth-range">Last 7 days</span></div>
-        <div className="ns-growth-line-chart" role="img" aria-label={"Seller page visits over the last seven days: " + recentDays.map((day) => day.label + " " + day.views).join(", ")}>
-          <svg viewBox="0 0 700 166" preserveAspectRatio="none" aria-hidden="true">
-            {[28, 65, 102, 140].map((y) => <line key={y} x1="24" y1={y} x2="676" y2={y} className="ns-growth-chart-gridline"/>)}
-            <polygon points={chartArea} className="ns-growth-chart-area"/>
-            <polyline points={chartLine} className="ns-growth-chart-line"/>
-            {chartPoints.map((point) => <circle key={point.key} cx={point.x} cy={point.y} r="4.5" className="ns-growth-chart-point"><title>{point.label}: {point.views} visits</title></circle>)}
+
+      <article className="ns-overview-chart-card">
+        <div className="ns-overview-chart-heading">
+          <div><span className="eyebrow">BUSINESS ANALYTICS</span><h3>Catalogue traffic</h3><p>Daily customer visits over the last 14 days</p></div>
+          <div className="ns-overview-chart-total"><strong>{totalViews.toLocaleString("en-IN")}</strong><small>30-day visits</small></div>
+        </div>
+        <div className="ns-overview-chart" role="img" aria-label={"Daily catalogue visits: " + days.map((day) => day.label + " " + day.views).join(", ")}>
+          <div className="ns-overview-y-labels"><span>{max.toLocaleString("en-IN")}</span><span>{Math.round(max * .66).toLocaleString("en-IN")}</span><span>{Math.round(max * .33).toLocaleString("en-IN")}</span><span>0</span></div>
+          <svg viewBox="0 0 780 160" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="nsOverviewArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#842838" stopOpacity=".2"/><stop offset="100%" stopColor="#842838" stopOpacity="0"/></linearGradient></defs>
+            {[26,64,103,142].map((y) => <line key={y} x1="34" y1={y} x2="746" y2={y} className="ns-overview-gridline"/>)}
+            <polygon points={area} fill="url(#nsOverviewArea)"/>
+            <polyline points={line} className="ns-overview-line"/>
+            {points.map((point) => <circle key={point.key} cx={point.x} cy={point.y} r="3.5" className="ns-overview-point"><title>{point.label}: {point.views} visits</title></circle>)}
           </svg>
-          <div className="ns-growth-chart-labels">{recentDays.map((day) => <span key={day.key}><strong>{day.views}</strong><small>{day.label}</small></span>)}</div>
+          <div className="ns-overview-x-labels">{points.filter((point, index) => index % 2 === 0).map((point) => <span key={point.key}>{point.label}</span>)}</div>
         </div>
-        {analytics === null ? <p className="ns-growth-empty-note">Customer analytics could not load just now. Refresh the dashboard to try again.</p> : !totalViews ? <p className="ns-growth-empty-note">No visits recorded yet. Share your catalogue link or QR code to start seeing customer activity.</p> : null}
-        {sourceRows.length > 0 && <div className="ns-growth-sources"><strong>How customers found you</strong>{sourceRows.map((item) => <span key={item.source}>{sourceLabels[item.source] || "Other"} <b>{Number(item.views || 0)}</b></span>)}</div>}
+        {analytics === null ? <p className="ns-overview-note">Analytics could not load. Refresh the dashboard to try again.</p> : totalViews === 0 ? <p className="ns-overview-note">No visits recorded yet. Share your catalogue to start seeing customer activity.</p> : <p className="ns-overview-note"><Activity size={13}/> Visits are counted after analytics became available. Older visits may not be included.</p>}
       </article>
 
-      <div className="ns-growth-columns">
-        <article className="ns-growth-panel">
-          <div className="ns-growth-panel-head"><div><span className="eyebrow">PROFILE CHECKLIST</span><h3>Make your profile customer-ready</h3></div><strong className="ns-growth-percent">{completion}%</strong></div>
-          <div className="ns-growth-progress" role="progressbar" aria-valuenow={completion} aria-valuemin="0" aria-valuemax="100"><span style={{ width: completion + "%" }}/></div>
-          <ul className="ns-growth-checklist">
-            {profileTasks.map(([label, done]) => <li key={label} className={done ? "done" : ""}><CheckCircle2 size={17}/><span>{label}</span>{!done && <button type="button" onClick={() => onNavigate("profile")}>Add</button>}</li>)}
-          </ul>
+      <div className="ns-overview-bottom">
+        <article className="ns-overview-progress">
+          <div><span className="eyebrow">SHOP PROFILE</span><strong>{completion}% complete</strong></div>
+          <div className="ns-overview-progress-track" role="progressbar" aria-valuenow={completion} aria-valuemin="0" aria-valuemax="100"><span style={{ width: completion + "%" }}/></div>
+          <p>{completion === 100 ? "Your shop profile has the key details customers need." : "Complete your profile so customers can learn about and contact your business."}</p>
+          <button type="button" onClick={() => onNavigate("profile")}>Review shop profile <ArrowUpRight size={14}/></button>
         </article>
-
-        <article className="ns-growth-panel ns-growth-actions-panel">
-          <span className="eyebrow">QUICK ACTIONS</span>
-          <h3>Keep your business moving</h3>
-          <button type="button" className="ns-growth-action" onClick={() => onNavigate("products")}><span><Package size={18}/><span><strong>Update your catalogue</strong><small>Add products, prices and availability</small></span></span><ArrowUpRight size={17}/></button>
-          <button type="button" className="ns-growth-action" onClick={() => onNavigate("enquiries")}><span><MessageCircle size={18}/><span><strong>Check customer enquiries</strong><small>{metrics.newEnquiries ? metrics.newEnquiries + " new or pending" : "No new enquiries right now"}</small></span></span><ArrowUpRight size={17}/></button>
-          <button type="button" className="ns-growth-action" onClick={() => onNavigate("sharing")}><span><Share2 size={18}/><span><strong>Share your catalogue</strong><small>Copy your link or download a QR code</small></span></span><ArrowUpRight size={17}/></button>
-          <button type="button" className="ns-growth-action" onClick={() => onNavigate("profile")}><span><Sparkles size={18}/><span><strong>Improve your shop profile</strong><small>Add photos, location and business details</small></span></span><ArrowUpRight size={17}/></button>
+        <article className="ns-overview-actions">
+          <span className="eyebrow">QUICK ACCESS</span>
+          <button type="button" onClick={() => onNavigate("products")}><Package size={16}/><span><strong>Manage catalogue</strong><small>Add or update products</small></span><ArrowUpRight size={15}/></button>
+          <button type="button" onClick={() => onNavigate("enquiries")}><MessageCircle size={16}/><span><strong>View enquiries</strong><small>{newEnquiries ? newEnquiries + " need your attention" : "No new enquiries"}</small></span><ArrowUpRight size={15}/></button>
+          <button type="button" onClick={() => onNavigate("insights")}><Activity size={16}/><span><strong>Business insights</strong><small>Explore your shop performance</small></span><ArrowUpRight size={15}/></button>
         </article>
       </div>
-
-      <article className="ns-growth-tip">
-        <span className="ns-growth-tip-icon"><Sparkles size={19}/></span>
-        <div><strong>A small tip for more enquiries</strong><p>Keep product photos clear, prices up to date and availability accurate. Share your catalogue link in your WhatsApp status and Instagram bio.</p></div>
-      </article>
     </section>
   );
 }

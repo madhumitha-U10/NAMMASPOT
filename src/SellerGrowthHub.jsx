@@ -42,6 +42,13 @@ export default function SellerGrowthHub({ seller, products = [], enquiries = [],
     const row = dailyRows.find((item) => String(item.date).slice(0, 10) === key);
     return { key, label: date.toLocaleDateString("en-IN", { weekday: "short" }), views: Number(row?.views || 0) };
   });
+  const chartPoints = recentDays.map((day, index) => ({
+    ...day,
+    x: 24 + index * (652 / 6),
+    y: 140 - (day.views / dailyMax) * 112
+  }));
+  const chartLine = chartPoints.map((point) => point.x + "," + point.y).join(" ");
+  const chartArea = "24,140 " + chartLine + " 676,140";
   const sourceLabels = { direct: "Direct link", whatsapp: "WhatsApp", instagram: "Instagram", qr: "QR code", search: "Search", other: "Other" };
   const sourceRows = Array.isArray(analytics?.sources) ? analytics.sources : [];
 
@@ -103,8 +110,14 @@ export default function SellerGrowthHub({ seller, products = [], enquiries = [],
       <p className="ns-growth-data-note"><Activity size={14}/> Visits start counting after this update. A browser is counted once per seller every 30 minutes; older visits are not available.</p>
       <article className="ns-growth-panel ns-growth-analytics">
         <div className="ns-growth-panel-head"><div><span className="eyebrow">CUSTOMER ACTIVITY</span><h3>People visiting your page</h3></div><span className="ns-growth-range">Last 7 days</span></div>
-        <div className="ns-growth-chart" role="img" aria-label="Seller page visits over the last seven days">
-          {recentDays.map((day) => <div className="ns-growth-chart-day" key={day.key}><strong>{day.views}</strong><span className="ns-growth-chart-track"><i style={{ height: (day.views ? Math.max(8, day.views / dailyMax * 100) : 3) + "%" }}/></span><small>{day.label}</small></div>)}
+        <div className="ns-growth-line-chart" role="img" aria-label={"Seller page visits over the last seven days: " + recentDays.map((day) => day.label + " " + day.views).join(", ")}>
+          <svg viewBox="0 0 700 166" preserveAspectRatio="none" aria-hidden="true">
+            {[28, 65, 102, 140].map((y) => <line key={y} x1="24" y1={y} x2="676" y2={y} className="ns-growth-chart-gridline"/>)}
+            <polygon points={chartArea} className="ns-growth-chart-area"/>
+            <polyline points={chartLine} className="ns-growth-chart-line"/>
+            {chartPoints.map((point) => <circle key={point.key} cx={point.x} cy={point.y} r="4.5" className="ns-growth-chart-point"><title>{point.label}: {point.views} visits</title></circle>)}
+          </svg>
+          <div className="ns-growth-chart-labels">{recentDays.map((day) => <span key={day.key}><strong>{day.views}</strong><small>{day.label}</small></span>)}</div>
         </div>
         {analytics === null ? <p className="ns-growth-empty-note">Customer analytics could not load just now. Refresh the dashboard to try again.</p> : !totalViews ? <p className="ns-growth-empty-note">No visits recorded yet. Share your catalogue link or QR code to start seeing customer activity.</p> : null}
         {sourceRows.length > 0 && <div className="ns-growth-sources"><strong>How customers found you</strong>{sourceRows.map((item) => <span key={item.source}>{sourceLabels[item.source] || "Other"} <b>{Number(item.views || 0)}</b></span>)}</div>}
@@ -124,7 +137,8 @@ export default function SellerGrowthHub({ seller, products = [], enquiries = [],
           <h3>Keep your business moving</h3>
           <button type="button" className="ns-growth-action" onClick={() => onNavigate("products")}><span><Package size={18}/><span><strong>Update your catalogue</strong><small>Add products, prices and availability</small></span></span><ArrowUpRight size={17}/></button>
           <button type="button" className="ns-growth-action" onClick={() => onNavigate("enquiries")}><span><MessageCircle size={18}/><span><strong>Check customer enquiries</strong><small>{metrics.newEnquiries ? metrics.newEnquiries + " new or pending" : "No new enquiries right now"}</small></span></span><ArrowUpRight size={17}/></button>
-          <button type="button" className="ns-growth-action" onClick={() => onNavigate("growth")}><span><Share2 size={18}/><span><strong>Share your catalogue</strong><small>Get your link and printable QR code</small></span></span><ArrowUpRight size={17}/></button>
+          <button type="button" className="ns-growth-action" onClick={() => onNavigate("growth")}><span><Share2 size={18}/><span><strong>Share your catalogue</strong><small>Copy your link or download a QR code</small></span></span><ArrowUpRight size={17}/></button>
+          <button type="button" className="ns-growth-action" onClick={() => onNavigate("profile")}><span><Sparkles size={18}/><span><strong>Improve your shop profile</strong><small>Add photos, location and business details</small></span></span><ArrowUpRight size={17}/></button>
         </article>
       </div>
 

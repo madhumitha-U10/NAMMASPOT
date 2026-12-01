@@ -137,7 +137,7 @@ export default function SellerGrowthHub({ seller, products = [], enquiries = [],
           <h3>Keep your business moving</h3>
           <button type="button" className="ns-growth-action" onClick={() => onNavigate("products")}><span><Package size={18}/><span><strong>Update your catalogue</strong><small>Add products, prices and availability</small></span></span><ArrowUpRight size={17}/></button>
           <button type="button" className="ns-growth-action" onClick={() => onNavigate("enquiries")}><span><MessageCircle size={18}/><span><strong>Check customer enquiries</strong><small>{metrics.newEnquiries ? metrics.newEnquiries + " new or pending" : "No new enquiries right now"}</small></span></span><ArrowUpRight size={17}/></button>
-          <button type="button" className="ns-growth-action" onClick={() => onNavigate("growth")}><span><Share2 size={18}/><span><strong>Share your catalogue</strong><small>Copy your link or download a QR code</small></span></span><ArrowUpRight size={17}/></button>
+          <button type="button" className="ns-growth-action" onClick={() => onNavigate("sharing")}><span><Share2 size={18}/><span><strong>Share your catalogue</strong><small>Copy your link or download a QR code</small></span></span><ArrowUpRight size={17}/></button>
           <button type="button" className="ns-growth-action" onClick={() => onNavigate("profile")}><span><Sparkles size={18}/><span><strong>Improve your shop profile</strong><small>Add photos, location and business details</small></span></span><ArrowUpRight size={17}/></button>
         </article>
       </div>

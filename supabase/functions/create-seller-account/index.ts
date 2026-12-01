@@ -5,7 +5,7 @@ async function sha256(value:string){const digest=await crypto.subtle.digest("SHA
 const common=new Set(["password","password123","password1234","12345678","123456789","qwerty123","qwertyui","admin123","welcome123","letmein123","nammaspot","nammaspot123"]);
 const txt=(v:any,n:number)=>String(v??"").trim().slice(0,n);
 const phone=(v:any)=>String(v??"").replace(/[^0-9]/g,"").replace(/^0/,"+91").replace(/^91/,"+91").replace(/^\+91/,"+91").slice(0,13);
-function pass(p:string,id:string,name:string){if(p.length<10)throw Error("Password must be at least 10 characters.");if(p.length>128)throw Error("Password must be 128 characters or fewer.");if(/\s/.test(p)||!/[a-z]/.test(p)||!/[A-Z]/.test(p)||!/[0-9]/.test(p)||!/[^A-Za-z0-9]/.test(p))throw Error("Use uppercase, lowercase, a number and a symbol, with no spaces.");const x=p.toLowerCase();if(common.has(x)||[id,name].some(v=>String(v).length>=4&&x.includes(String(v).toLowerCase())))throw Error("Choose a stronger password that does not contain your NammaSpot ID or name.");}
+function pass(p:string,id:string,name:string,business:string){if(p.length<10)throw Error("Password must be at least 10 characters.");if(p.length>128)throw Error("Password must be 128 characters or fewer.");if(/\s/.test(p)||!/[a-z]/.test(p)||!/[A-Z]/.test(p)||!/[0-9]/.test(p)||!/[^A-Za-z0-9]/.test(p))throw Error("Use uppercase, lowercase, a number and a symbol, with no spaces.");const x=p.toLowerCase();if(common.has(x)||[id,name,business].some(v=>String(v).length>=4&&x.includes(String(v).toLowerCase())))throw Error("Choose a stronger password that does not contain your NammaSpot ID or name.");}
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  try{
@@ -15,7 +15,7 @@ Deno.serve(async(req)=>{
   if(!p||p.replace(/\D/g,"").length<10)throw Error("Enter a valid business phone number.");
   if(!w||w.replace(/\D/g,"").length<10)throw Error("Enter a valid WhatsApp number.");
   if(!loc)throw Error("Enter your business location (area, town or city).");
-  pass(password,"",owner||business);
+  pass(password,"",owner,business);
   const url=Deno.env.get("SUPABASE_URL"), key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"); if(!url||!key)throw Error("Seller registration service is not configured.");
   const admin=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}});
   const ip=req.headers.get("cf-connecting-ip")||req.headers.get("x-real-ip")||req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"unknown";

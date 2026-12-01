@@ -92,7 +92,7 @@ export function validatePassword(password, context = {}) {
   }
   const lowered = value.toLowerCase();
   if (COMMON_PASSWORDS.has(lowered)) throw new Error("Choose a less common password.");
-  for (const candidate of [context.nammaspotId, context.email, context.name]) {
+  for (const candidate of [context.nammaspotId, context.email, context.name, context.businessName]) {
     const part = String(candidate || "").trim().toLowerCase();
     if (part.length >= 4 && lowered.includes(part)) {
       throw new Error("Password must not contain your NammaSpot ID, email or name.");
@@ -631,7 +631,7 @@ export async function startSellerRegistration(values) {
   const client = needBackend();
   const cleanBusiness = text(values.business, 160);
   if (!cleanBusiness) throw new Error("Enter your business name.");
-  validatePassword(values.password, { name: values.owner || cleanBusiness });
+  validatePassword(values.password, { name: values.owner, businessName: cleanBusiness });
 
   const { data, error } = await client.functions.invoke("create-seller-account", {
     body: {

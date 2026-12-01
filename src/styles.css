@@ -6346,3 +6346,97 @@ select:focus-visible {
   .ns-growth-line-chart svg{height:140px}
   .ns-growth-chart-labels small{font-size:9px}
 }
+
+
+/* Seller workspace refinement: compact cards, clear sections and premium analytics */
+.seller-workspace-content{gap:12px}
+.seller-workspace-page .dashboard-head{padding:15px 19px}
+.ns-growth-hub,.ns-growth-share{gap:13px;margin-top:4px}
+.ns-growth-welcome{padding:15px 18px;border-radius:15px}
+.ns-growth-welcome h2{margin:5px 0;font-size:23px}
+.ns-growth-welcome p{font-size:12px;line-height:1.45}
+.ns-growth-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ns-growth-metric{grid-template-columns:1fr auto;align-items:center;gap:5px 9px;padding:11px 13px;border-radius:12px}
+.ns-growth-metric>span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-growth-metric>span svg{width:14px;height:14px}
+.ns-growth-metric strong{grid-column:2;grid-row:1/3;font-size:25px}
+.ns-growth-metric small{font-size:10px;line-height:1.25}
+.ns-growth-data-note{font-size:10px;margin:-3px 1px 0}
+.ns-growth-panel{padding:15px;border-radius:15px}
+.ns-growth-panel h3,.ns-growth-share-tips h3{font-size:16px;margin:5px 0 11px}
+.ns-growth-panel-head .eyebrow,.ns-growth-welcome .eyebrow{font-size:9px}
+.ns-growth-columns{gap:12px}
+.ns-growth-checklist{gap:9px;margin-top:13px}
+.ns-growth-checklist li{font-size:11px}
+.ns-growth-action{padding:10px 0}
+.ns-growth-action strong{font-size:12px}
+.ns-growth-action small{font-size:10px}
+.ns-growth-tip{padding:12px 14px;border-radius:13px}
+.ns-growth-tip p{font-size:11px;line-height:1.45}
+.ns-growth-tip-icon{width:34px;height:34px;border-radius:10px}
+.ns-growth-share-card{padding:15px;border-radius:15px}
+.ns-growth-share-intro h2{font-size:23px}
+.ns-growth-share-intro p{font-size:12px}
+.ns-growth-share-tips{padding:14px;border-radius:15px}
+.ns-growth-share-tips p{font-size:12px}
+.dashboard-growth-stack{gap:16px}
+.seller-feature-card{padding:14px;border-radius:13px}
+.seller-feature-card strong{font-size:14px}
+.seller-feature-card p{font-size:12px}
+
+/* Dedicated business analytics */
+.ns-analytics-page{display:grid;gap:13px;margin-top:3px}
+.ns-analytics-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.ns-analytics-heading h2{margin:5px 0 4px;color:#43232a;font-size:25px;letter-spacing:-.04em}
+.ns-analytics-heading p{margin:0;color:#786d65;font-size:12px}
+.ns-analytics-period{padding:7px 10px;border:1px solid #e9ddd4;border-radius:9px;background:#fffefa;color:#755c55;font-size:10px;font-weight:700;white-space:nowrap}
+.ns-analytics-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ns-analytics-kpis article{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 8px;padding:11px 13px;border:1px solid #e9dfd7;border-radius:12px;background:#fffefa;box-shadow:0 3px 12px rgba(65,31,26,.025)}
+.ns-analytics-kpis article>span{display:flex;align-items:center;gap:6px;color:#786c64;font-size:10px;font-weight:700;white-space:nowrap}
+.ns-analytics-kpis article>span svg{color:#842838}
+.ns-analytics-kpis strong{grid-column:2;grid-row:1/3;color:#49252d;font-size:24px;letter-spacing:-.04em}
+.ns-analytics-kpis small{color:#8b8179;font-size:9px}
+.ns-analytics-chart-card,.ns-analytics-detail{padding:16px;border:1px solid #e9dfd7;border-radius:15px;background:#fffefa;box-shadow:0 4px 18px rgba(65,31,26,.03)}
+.ns-analytics-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ns-analytics-chart-head h3,.ns-analytics-detail h3{margin:4px 0;color:#41232a;font-size:17px;letter-spacing:-.025em}
+.ns-analytics-chart-head p{margin:0;color:#8b8179;font-size:10px}
+.ns-analytics-chart-total{display:grid;text-align:right;gap:2px}
+.ns-analytics-chart-total strong{color:#7e2424;font-size:23px;line-height:1}
+.ns-analytics-chart-total small{color:#8b8179;font-size:9px}
+.ns-analytics-chart{position:relative;display:grid;grid-template-columns:25px minmax(0,1fr);grid-template-rows:170px 18px;gap:0 7px;margin-top:12px}
+.ns-analytics-chart svg{width:100%;height:170px;overflow:visible}
+.ns-analytics-y-labels{display:flex;flex-direction:column;justify-content:space-between;padding:2px 0 15px;color:#a19790;font-size:9px;text-align:right}
+.ns-analytics-gridline{stroke:#eee7e1;stroke-width:1;stroke-dasharray:3 5}
+.ns-analytics-line{fill:none;stroke:#842838;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ns-analytics-point{fill:#fffefa;stroke:#842838;stroke-width:2;vector-effect:non-scaling-stroke}
+.ns-analytics-x-labels{grid-column:2;display:flex;justify-content:space-between;color:#938981;font-size:9px}
+.ns-analytics-footnote{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:#8b8179;font-size:10px}
+.ns-analytics-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ns-analytics-detail h3{margin-bottom:12px}
+.ns-analytics-source-list{display:grid;gap:0}
+.ns-analytics-source-list>div,.ns-analytics-health-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #f0eae5;color:#6f625b;font-size:11px}
+.ns-analytics-source-list strong,.ns-analytics-health-row strong{color:#48252c;font-size:12px}
+.ns-analytics-health-row:first-of-type{border-top:0}
+@media(max-width:900px){
+ .ns-analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ns-growth-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .ns-growth-welcome{padding:13px 14px}
+ .ns-growth-welcome h2{font-size:20px}
+ .ns-growth-columns,.ns-analytics-bottom{grid-template-columns:1fr}
+ .ns-analytics-heading h2{font-size:21px}
+ .ns-analytics-kpis article{padding:10px}
+ .ns-analytics-kpis strong{font-size:21px}
+ .ns-analytics-chart-card,.ns-analytics-detail{padding:13px}
+ .ns-analytics-chart{grid-template-rows:145px 18px}
+ .ns-analytics-chart svg{height:145px}
+}
+@media(max-width:420px){
+ .ns-growth-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ns-growth-metric{padding:9px 10px}
+ .ns-growth-metric>span{font-size:10px}
+ .ns-analytics-kpis article>span{font-size:9px}
+ .ns-analytics-kpis strong{font-size:19px}
+ .ns-analytics-chart-total strong{font-size:19px}
+}

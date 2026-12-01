@@ -831,7 +831,7 @@ function instagramHandle(value) {
 }
 
 function RegisterPage({ go }) {
-  const [data,setData] = useState({nammaspotId:"",business:"",owner:"",phone:"",password:"",category:"",location:"",locationUrl:"",description:"",whatsapp:"",instagram:""});
+  const [data,setData] = useState({business:"",owner:"",phone:"",password:"",category:"",location:"",locationUrl:"",description:"",whatsapp:"",instagram:""});
   const [categoryOptions,setCategoryOptions] = useState([]);
   const [state,setState] = useState({loading:false,error:"",success:"",nammaspotId:""});
   useEffect(() => {
@@ -848,7 +848,7 @@ function RegisterPage({ go }) {
   const [showPassword,setShowPassword] = useState(false);
   const [step,setStep] = useState(1);
 
-  const idValue = data.nammaspotId.toLowerCase().replace(/\s/g,"");
+
   const passwordChecks = {
     length: data.password.length >= 10,
     lower: /[a-z]/.test(data.password),
@@ -856,10 +856,10 @@ function RegisterPage({ go }) {
     number: /[0-9]/.test(data.password),
     noSpace: !/\s/.test(data.password),
   };
-  const validId = /^ns-[a-z0-9_-]{6,20}$/.test(idValue);
+
   const validPhone = data.phone.replace(/\D/g,"").length >= 10;
   const validWhatsapp = data.whatsapp.replace(/\D/g,"").length >= 10;
-  const accountReady = validId && Object.values(passwordChecks).every(Boolean);
+  const accountReady = Object.values(passwordChecks).every(Boolean);
   const businessReady = Boolean(
     data.business.trim() &&
     data.owner.trim() &&
@@ -901,7 +901,7 @@ function RegisterPage({ go }) {
       </div>
 
       <div className="signup-how-it-works" aria-label="How seller signup works">
-        <div className="signup-step"><span>1</span><div><strong>Create your login</strong><small>Choose your NammaSpot ID and password</small></div></div>
+        <div className="signup-step"><span>1</span><div><strong>Create your login</strong><small>Your NammaSpot ID is assigned automatically</small></div></div>
         <ChevronRight size={18} aria-hidden="true"/>
         <div className="signup-step"><span>2</span><div><strong>Add your business</strong><small>Tell customers what you offer</small></div></div>
         <ChevronRight size={18} aria-hidden="true"/>
@@ -910,7 +910,7 @@ function RegisterPage({ go }) {
 
       <div className="signup-before-card">
         <ShieldCheck size={20}/>
-        <div><strong>What you need</strong><ul><li>A business name</li><li>A NammaSpot ID you will remember</li><li>A strong password</li><li>Your name, business phone, WhatsApp number and business location</li></ul><span>You can add your products, images, location and daily update from your seller dashboard.</span></div>
+        <div><strong>What you need</strong><ul><li>A business name</li><li>Your NammaSpot ID will be assigned automatically</li><li>A strong password</li><li>Your name, business phone, WhatsApp number and business location</li></ul><span>You can add your products, images, location and daily update from your seller dashboard.</span></div>
       </div>
 
       {state.success ? (
@@ -929,15 +929,11 @@ function RegisterPage({ go }) {
 
           {step===1 && <section className="signup-section">
             <div className="signup-section-heading"><span className="signup-number">1</span><div><h2>Create your login</h2><p>This is how you will access your seller dashboard later.</p></div></div>
-            <label>Choose your NammaSpot ID <span className="required">*</span>
-              <input value={data.nammaspotId} onChange={e=>setData({...data,nammaspotId:e.target.value.toLowerCase().replace(/\s/g,"")})} placeholder="Example: ns-000001" maxLength={40} autoCapitalize="none" spellCheck="false" required aria-describedby="id-help"/>
-              <small id="id-help">Your NammaSpot ID is your username for login. Use ns- followed by 6–20 lowercase letters, numbers, _ or -.</small>
-            </label>
-            <div className={idValue && !/^NS-[A-Z0-9_-]{6,20}$/.test(idValue) ? "field-feedback error":"field-feedback"}>{idValue ? (validId ? "✓ This ID format is ready to use" : "Use ns- followed by 6–20 lowercase letters, numbers, _ or -") : "Example: NS-000001"}</div>
+            <div className="signup-explanation"><strong>Your NammaSpot ID</strong><p>We assign a unique ID automatically when you submit your registration. You do not need to create one. Your ID will appear on the confirmation screen and will be used for login.</p></div>
 
             <label>Create your password <span className="required">*</span>
               <div className="password-input-wrap"><input type={showPassword?"text":"password"} value={data.password} onChange={e=>setData({...data,password:e.target.value})} autoComplete="new-password" spellCheck="false" autoCapitalize="off" aria-describedby="password-help" required/><button type="button" className="password-toggle" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>
-              <small id="password-help">Use at least 10 characters with uppercase and lowercase letters, a number, and no spaces. A special symbol is not required. Do not use your business name or NammaSpot ID.</small>
+              <small id="password-help">Use at least 10 characters with uppercase and lowercase letters, a number, and no spaces. A special symbol is not required. Do not use your business name.</small>
             </label>
             <div className="password-requirements" aria-live="polite">
               <span className={passwordChecks.length?"pass":""}>✓ At least 10 characters</span>
@@ -947,8 +943,8 @@ function RegisterPage({ go }) {
               <span className={passwordChecks.noSpace?"pass":""}>✓ No spaces</span>
             </div>
 
-            <div className="signup-explanation"><strong>Important:</strong> You will log in later using only <b>NammaSpot ID + password</b>. There is no email or OTP in this seller signup.</div>
-            <button type="button" className="primary-button full-button" onClick={()=>{if(!accountReady){setState(s=>({...s,error:"Complete the NammaSpot ID and password requirements above."}));return;}setState(s=>({...s,error:""}));setStep(2);}}>Continue to business details <ChevronRight size={18}/></button>
+            <div className="signup-explanation"><strong>Important:</strong> You will log in later using your automatically assigned <b>NammaSpot ID + password</b>. There is no email or OTP in this seller signup.</div>
+            <button type="button" className="primary-button full-button" onClick={()=>{if(!accountReady){setState(s=>({...s,error:"Complete the password requirements above."}));return;}setState(s=>({...s,error:""}));setStep(2);}}>Continue to business details <ChevronRight size={18}/></button>
           </section>}
 
           {step===2 && <section className="signup-section">

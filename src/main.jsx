@@ -486,9 +486,9 @@ function HomePage({ go, query, setQuery }) {
                 placeholder="Search cakes, crafts, mehendi…"
                 aria-label="Search sellers and products"
               />
-              <button className="hero-inline-search" onClick={() => search("seller")} aria-label="Search seller websites"><Search size={19}/><span>Search</span></button>
+              <button className="hero-inline-search" onClick={() => search("seller")} aria-label="Search seller catalogues"><Search size={19}/><span>Search</span></button>
             </div>
-            <div className="search-mode-choices home-search-modes" aria-label="Choose what to search"><button type="button" onClick={() => search("seller")}><Store size={15}/> Seller websites</button><button type="button" onClick={() => search("product")}><Search size={15}/> Products</button></div>
+            <div className="search-mode-choices home-search-modes" aria-label="Choose what to search"><button type="button" onClick={() => search("seller")}><Store size={15}/> Seller catalogues</button><button type="button" onClick={() => search("product")}><Search size={15}/> Products</button></div>
             <div className="hero-discovery">
               <span className="hero-discovery-label">Popular</span>
               <div className="quick-chips" aria-label="Popular categories">
@@ -528,7 +528,7 @@ function HomePage({ go, query, setQuery }) {
       <section className="home-section">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">AROUND CHENNAI</div>
+            <div className="eyebrow">LOCAL CATALOGUES</div>
             <h2>Little finds, meaningful stories.</h2>
           </div>
           <button className="text-link" onClick={() => go("/explore")}>Explore all <ChevronRight size={17}/></button>
@@ -596,19 +596,19 @@ function ExplorePage({ go, query, setQuery, saved, toggleSave }) {
     <main className="page">
       <div className="page-title">
         <div className="eyebrow">{activeNear ? "NEARBY · " + activeNear.toUpperCase() : "DISCOVER"}</div>
-        <h1>{near ? "Discover around Chennai." : "Find your next favourite."}</h1>
-        <p>Find a seller website by business name, or search for a product.</p>
+        <h1>{near ? "Discover local sellers." : "Find your next favourite."}</h1>
+        <p>Find a local seller catalogue by business name, or search for a product.</p>
       </div>
 
       <section className="explore-tools" aria-label="Search and filter results">
         <div className="explore-search" role="search">
           <Search size={20} aria-hidden="true"/>
-          <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder={searchType === "product" ? "Search products…" : "Search seller websites…"} aria-label={searchType === "product" ? "Search products" : "Search seller websites"}/>
+          <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder={searchType === "product" ? "Search products…" : "Search seller catalogues…"} aria-label={searchType === "product" ? "Search products" : "Search seller catalogues"}/>
           {query && <button type="button" aria-label="Clear search" onClick={() => setQuery("")}>Clear</button>}
         </div>
         <div className="explore-toolbar-row">
           <div className="search-mode-choices explore-search-modes" aria-label="Search type">
-            <button type="button" className={searchType === "seller" ? "active" : ""} onClick={() => go("/explore?type=seller" + (query.trim() ? "&search=" + encodeURIComponent(query.trim()) : ""))}><Store size={15}/> Seller websites</button>
+            <button type="button" className={searchType === "seller" ? "active" : ""} onClick={() => go("/explore?type=seller" + (query.trim() ? "&search=" + encodeURIComponent(query.trim()) : ""))}><Store size={15}/> Seller catalogues</button>
             <button type="button" className={searchType === "product" ? "active" : ""} onClick={() => go("/explore?type=product" + (query.trim() ? "&search=" + encodeURIComponent(query.trim()) : ""))}><Search size={15}/> Products</button>
           </div>
           <div className="search-controls">
@@ -629,7 +629,7 @@ function ExplorePage({ go, query, setQuery, saved, toggleSave }) {
             {cat}
           </button>
         ))}
-        <button className={near ? "active" : ""} onClick={() => go(near ? "/explore" : "/explore?near=Chennai")}>Near me</button>
+        <button className={near ? "active" : ""} onClick={() => go(near ? "/explore" : "/explore?near=Chennai")}>In Chennai</button>
       </div>
 
       <RecentSellerStrip go={go}/>
@@ -645,10 +645,10 @@ function ExplorePage({ go, query, setQuery, saved, toggleSave }) {
             .map((product) => ({ ...product, sellerName: seller.name, sellerSlug: seller.slug, sellerLocation: seller.location, liked_by_me:likeOverrides["p:"+product.id]?.liked_by_me??product.liked_by_me, like_count:likeOverrides["p:"+product.id]?.like_count??product.like_count }))).sort((a,b)=>Number(b.like_count||0)-Number(a.like_count||0)).map((product) => (
               <article className="product-search-card" key={product.id}>
                 <div className="product-search-image">{product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy"/> : <span>{String(product.name || "P").charAt(0)}</span>}</div>
-                <div className="product-search-info"><h2>{product.name}</h2><LikeButton compact count={product.like_count} liked={product.liked_by_me} onClick={()=>updateLike("product",product)} label={product.name}/><strong>{Number(product.price) > 0 ? "₹" + product.price : "Contact for price"}</strong><p>{product.sellerName}{product.sellerLocation ? " · " + product.sellerLocation : ""}</p><button className="card-link" onClick={() => go("/s/" + product.sellerSlug)}>View seller website <ChevronRight size={16}/></button></div>
+                <div className="product-search-info"><h2>{product.name}</h2><LikeButton compact count={product.like_count} liked={product.liked_by_me} onClick={()=>updateLike("product",product)} label={product.name}/><strong>{Number(product.price) > 0 ? "₹" + product.price : "Contact for price"}</strong><p>{product.sellerName}{product.sellerLocation ? " · " + product.sellerLocation : ""}</p><button className="card-link" onClick={() => go("/s/" + product.sellerSlug)}>View seller catalogue <ChevronRight size={16}/></button></div>
               </article>
             ))}</div> :
-          <Empty title="No matching products yet" text="Try another product name or switch to Seller websites." actionLabel="Search seller websites" onAction={() => go("/explore?type=seller" + (query.trim() ? "&search=" + encodeURIComponent(query.trim()) : ""))}/>
+          <Empty title="No matching products yet" text="Try another product name or switch to Seller catalogues." actionLabel="Search seller catalogues" onAction={() => go("/explore?type=seller" + (query.trim() ? "&search=" + encodeURIComponent(query.trim()) : ""))}/>
         ) : state.data?.length ? <div className="seller-list">{[...state.data].map(seller=>({...seller,liked_by_me:likeOverrides["s:"+seller.id]?.liked_by_me??seller.liked_by_me,like_count:likeOverrides["s:"+seller.id]?.like_count??seller.like_count})).sort((a,b)=>Number(b.like_count||0)-Number(a.like_count||0)).map((seller,index) => <SellerCard key={seller.id} seller={seller} index={index} go={go} toggleSave={toggleSave} saved={saved.includes(seller.id)} onLike={()=>updateLike("seller",seller)} detailed/>)}</div> :
         <Empty title="No matching sellers yet" text="Try a shorter search, remove a filter, or explore another category." actionLabel="Clear search and filters" onAction={() => { setQuery(""); setSort("relevant"); go("/explore"); }}/>} 
     </main>
@@ -719,7 +719,7 @@ function SavedPage({ go, saved, toggleSave }) {
 
   return (
     <main className="page saved-page">
-      <div className="page-title"><div className="eyebrow">YOUR NAMMASPOT</div><h1>Your saved favourites.</h1><p>Keep products and local seller websites in one place.</p></div>
+      <div className="page-title"><div className="eyebrow">YOUR NAMMASPOT</div><h1>Your saved favourites.</h1><p>Keep products and local seller catalogues in one place.</p></div>
       <div className="saved-tabs" role="tablist" aria-label="Saved items">
         <button type="button" role="tab" aria-selected={activeTab === "products"} className={activeTab === "products" ? "active" : ""} onClick={() => setActiveTab("products")}><Heart size={17} fill={activeTab === "products" ? "currentColor" : "none"}/> Saved Products <span>{savedProducts.length}</span></button>
         <button type="button" role="tab" aria-selected={activeTab === "websites"} className={activeTab === "websites" ? "active" : ""} onClick={() => setActiveTab("websites")}><Store size={17}/> Saved Websites <span>{saved.length}</span></button>
@@ -730,14 +730,14 @@ function SavedPage({ go, saved, toggleSave }) {
             <div className="saved-product-image">{item.image_url ? <img src={item.image_url} alt={item.name} loading="lazy"/> : <span>{String(item.name || "P").charAt(0)}</span>}
               <button className="saved-product-remove" type="button" onClick={() => removeSavedProduct(item.id)} aria-label={"Remove " + item.name + " from saved products"}><Heart size={19} fill="currentColor"/></button>
             </div>
-            <div className="saved-product-info"><h2>{item.name}</h2><strong>₹{item.price}</strong><p>{item.sellerName || "Local seller"}</p><button className="card-link" onClick={() => item.sellerSlug ? go("/s/" + item.sellerSlug) : go("/explore")}>View seller website <ChevronRight size={16}/></button></div>
+            <div className="saved-product-info"><h2>{item.name}</h2><strong>₹{item.price}</strong><p>{item.sellerName || "Local seller"}</p><button className="card-link" onClick={() => item.sellerSlug ? go("/s/" + item.sellerSlug) : go("/explore")}>View seller catalogue <ChevronRight size={16}/></button></div>
           </article>
         ))}</div> : <Empty title="No saved products yet" text="Tap the red heart on a product to save it here." actionLabel="Explore sellers" onAction={() => go("/explore")}/>
       ) : (
         state.loading ? <CardSkeletonRow detailed/> :
         state.error ? <ErrorState message={state.error}/> :
         sellers.length ? <div className="seller-list">{sellers.map((seller,index) => <SellerCard key={seller.id} seller={seller} index={index} go={go} toggleSave={toggleSave} saved detailed/>)}</div> :
-        <Empty title="No saved websites yet" text="Tap the heart on a seller card or seller website to save it here." actionLabel="Explore sellers" onAction={() => go("/explore")}/>
+        <Empty title="No saved websites yet" text="Tap the heart on a seller card or seller catalogue to save it here." actionLabel="Explore sellers" onAction={() => go("/explore")}/>
       )}
     </main>
   );
@@ -762,7 +762,7 @@ function SellerCard({ seller, index=0, go, toggleSave, saved, onLike, detailed=f
           {toggleSave && <button className={saved ? "save-button is-saved" : "save-button"} onClick={() => toggleSave(seller.id)} aria-label={saved ? "Remove saved seller" : "Save seller"}><Bookmark size={18} fill={saved ? "currentColor" : "none"}/></button>}
         </div>
         {detailed && <p className="seller-description">{seller.description}</p>}
-        <button className="card-link" onClick={() => go("/s/" + seller.slug)}>View seller website <ChevronRight size={16}/></button>
+        <button className="card-link" onClick={() => go("/s/" + seller.slug)}>View seller catalogue <ChevronRight size={16}/></button>
       </div>
     </article>
   );

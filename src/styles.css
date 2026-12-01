@@ -6259,3 +6259,32 @@ input, select, textarea { max-width: 100%; }
  .signup-actions button{width:100%}
  .status-card h2{font-size:21px}
 }
+
+/* User-first accessibility: comfortable controls and visible keyboard focus. */
+button,
+.primary-button,
+.secondary-button,
+.card-link,
+.text-link,
+input,
+select {
+  min-height: 44px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(126, 36, 36, .48);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

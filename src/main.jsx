@@ -200,7 +200,7 @@ function App() {
   const route = getRoute(path);
 
   useEffect(() => {
-    const privateRoutes = new Set(["login", "register", "dashboard", "admin-login", "admin-dashboard", "admin", "saved", "not-found"]);
+    const privateRoutes = new Set(["login", "register", "registration-status", "dashboard", "admin-login", "admin-dashboard", "admin", "saved", "not-found"]);
     setMeta("robots", privateRoutes.has(route) ? "noindex,nofollow,noarchive" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
     if (route === "seller") return;
     const metadata = {
@@ -1146,7 +1146,7 @@ function RegistrationStatusPage({ go }) {
         <div className="status-id"><small>NammaSpot ID</small><strong>{seller?.nammaspot_id || "—"}</strong></div>
         <p>{approved?"Congratulations! Your seller account is approved. You can now open your seller dashboard and publish your catalogue.":rejected?"Your application was not approved. Please contact NammaSpot support for the next steps.": "Our admin team is reviewing your business details. Approval usually takes 1–24 hours. Your public seller profile will remain hidden until approval."}</p>
         {!approved && !rejected && <div className="status-timeline"><span className="done">Application submitted</span><span className="current">Admin review in progress</span><span>Seller account approved</span></div>}
-        {approved ? <button className="primary-button full-button" onClick={()=>go("/dashboard")}><LayoutDashboard size={17}/> Open seller dashboard</button> : <button className="secondary-button full-button" onClick={load}><Clock size={17}/> Refresh status</button>}
+        {approved ? <button className="primary-button full-button" onClick={()=>go("/dashboard")}><LayoutDashboard size={17}/> Open seller dashboard</button> : <button className="secondary-button full-button" onClick={()=>window.location.reload()}><Clock size={17}/> Refresh status</button>}
         {!approved && !rejected && "Notification" in window && Notification.permission !== "granted" && <button className="secondary-button full-button" onClick={enableBrowserAlerts}><Bell size={17}/> Enable browser approval notification</button>}
         <small className="muted-note">This page checks for status updates automatically while it is open. You can also return here after signing in.</small>
       </>}
@@ -1220,6 +1220,7 @@ function DashboardPage({ go }) {
       if (!profile || profile.role !== "seller") { go("/login"); return; }
       const [mySeller,cats] = await Promise.all([getMySeller(),getCategories()]);
       if (!mySeller) throw new Error("Seller profile not found.");
+      if (mySeller.verification_status !== "approved") { go("/registration-status"); return; }
       const [myProducts,myEnquiries,myAnalytics,myNotifications,myGrowthAccess,mySections] = await Promise.all([listMyProducts(mySeller.id),getMyEnquiries(mySeller.id),getSellerPageAnalytics(mySeller.id,30).catch(()=>null),getMySellerNotifications(mySeller.id).catch(()=>[]),getSellerGrowthFeatureAccess(mySeller.id).catch(()=>({})),getSellerGrowthSubcategories(mySeller.id).catch(()=>[])]);
       const myLikeStats = await getSellerLikeStats(mySeller.id,myProducts.map(product=>product.id)).catch(()=>({sellerLikes:0,productLikes:{}}));
       setSeller(mySeller);

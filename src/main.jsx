@@ -5,7 +5,7 @@ import {
   Search, MapPin, Heart, Bookmark, Share2, Phone, MessageCircle, Plus,
   ArrowLeft, Menu, X, Store, ChevronRight, Home, Compass, Grid2X2,
   Sparkles, CheckCircle, LogIn, LogOut, LayoutDashboard, ShieldCheck,
-  Trash2, Pencil, SlidersHorizontal, ExternalLink, Clock, Send, AlertCircle, Eye, EyeOff
+  Trash2, Pencil, SlidersHorizontal, ExternalLink, Clock, Send, AlertCircle, Eye, EyeOff, Bell
 } from "lucide-react";
 import "./styles.css";
 import "./microsite.css";
@@ -1138,7 +1138,7 @@ function RegistrationStatusPage({ go }) {
     <div className="page-title"><div className="eyebrow">SELLER APPLICATION</div><h1>Application status</h1><p>Check the latest review status of your NammaSpot seller account.</p></div>
     <section className="seller-form status-card">
       {state.loading ? <p>Checking your application status…</p> : state.error && !seller ? <div className="inline-error" role="alert">{state.error}<button className="secondary-button" onClick={()=>go("/login")}>Sign in again</button></div> : <>
-        <div className={"status-icon "+(approved?"approved":rejected?"rejected":"pending")}><{approved?"CheckCircle":rejected?"AlertCircle":"Clock"} size={30}/></div>
+        <div className={"status-icon "+(approved?"approved":rejected?"rejected":"pending")}>{approved ? <CheckCircle size={30}/> : rejected ? <AlertCircle size={30}/> : <Clock size={30}/>}</div>
         <h2>{approved?"Your seller account is approved":rejected?"Application needs an update":"Your application is under review"}</h2>
         <span className={"status-pill "+status}>{status==="approved"?"Approved":status==="rejected"?"Needs changes":status==="suspended"?"Suspended":"Pending approval"}</span>
         <div className="status-id"><small>NammaSpot ID</small><strong>{seller?.nammaspot_id || "—"}</strong></div>

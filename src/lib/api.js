@@ -630,14 +630,11 @@ export async function startSellerRegistration(values) {
   if (!supabase) throw new BackendNotConfiguredError();
   const client = needBackend();
   const cleanBusiness = text(values.business, 160);
-  const cleanId = text(values.nammaspotId, 40).toUpperCase().replace(/[^A-Z0-9_-]/g, "");
   if (!cleanBusiness) throw new Error("Enter your business name.");
-  if (!/^NS-[A-Z0-9_-]{6,20}$/.test(cleanId)) throw new Error("Choose a valid NammaSpot ID such as NS-000001.");
-  validatePassword(values.password, { nammaspotId: cleanId, name: values.owner || cleanBusiness });
+  validatePassword(values.password, { name: values.owner || cleanBusiness });
 
   const { data, error } = await client.functions.invoke("create-seller-account", {
     body: {
-      nammaspotId: cleanId,
       password: values.password,
       business: cleanBusiness,
       owner: text(values.owner,120),
@@ -666,8 +663,10 @@ export async function startSellerRegistration(values) {
 
   // The account is created with email confirmation already completed on the server.
   // Sign in immediately so the existing RLS-protected trigger/profile flow can be used.
-  await signInSeller(cleanId, values.password);
-  return { nammaspotId: cleanId };
+  const assignedId = String(data.nammaspotId || "").toUpperCase();
+  if (!/^NS-[0-9]{6,}$/.test(assignedId)) throw new Error("Your account was created, but its NammaSpot ID could not be confirmed. Please contact support before trying to register again.");
+  await signInSeller(assignedId, values.password);
+  return { nammaspotId: assignedId };
 }
 
 export async function verifySellerRegistrationOtp() {

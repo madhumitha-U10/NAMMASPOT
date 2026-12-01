@@ -82,6 +82,7 @@ import { addProductGalleryImage, deleteProductGalleryImage, getMyMicrosite, save
 import { formatBytes } from "./lib/storage";
 const SellerGrowthHub = lazy(() => import("./SellerGrowthHub.jsx"));
 const SellerGrowthSharing = lazy(() => import("./SellerGrowthHub.jsx").then((module) => ({ default: module.SellerGrowthSharing })));
+const SellerAnalyticsDashboard = lazy(() => import("./SellerGrowthHub.jsx").then((module) => ({ default: module.SellerAnalyticsDashboard })));
 const SellerNotifications = lazy(() => import("./components/SellerNotifications.jsx"));
 const AdminSellerFeatures = lazy(() => import("./components/AdminSellerFeatures.jsx"));
 const SellerFeatureAccess = lazy(() => import("./components/SellerFeatureAccess.jsx"));

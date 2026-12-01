@@ -204,7 +204,7 @@ function App() {
     setMeta("robots", privateRoutes.has(route) ? "noindex,nofollow,noarchive" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
     if (route === "seller") return;
     const metadata = {
-      home: ["NammaSpot — Namma Ooru. Namma People. Namma Spot.", "Discover independent sellers, home businesses, crafts, food and makers across Chennai and Tamil Nadu."],
+      home: ["NammaSpot — Namma Ooru. Namma People. Namma Spot.", "Discover independent sellers, home businesses, crafts, food and makers on NammaSpot."],
       explore: ["Explore Sellers · NammaSpot", "Explore independent businesses, products, makers and home sellers across Tamil Nadu."],
       categories: ["Shop by Category · NammaSpot", "Discover sellers by category on NammaSpot."],
       featured: ["Featured Sellers · NammaSpot", "Meet featured sellers and small businesses on NammaSpot."],
@@ -310,118 +310,6 @@ function getRoute(path) {
   if (path === "/register") return "register";
   if (path.startsWith("/registration-status")) return "registration-status";
   if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
-  if (path.startsWith("/dashboard/website")) return "website-editor";
   if (path.startsWith("/dashboard")) return "dashboard";
   if (path.startsWith("/nammaspot-control-panel/login")) return "admin-login";
   if (path.startsWith("/nammaspot-control-panel/dashboard") || path.startsWith("/admin-console")) return "admin-dashboard";
@@ -464,7 +352,7 @@ function useAsync(loader, deps) {
 }
 
 function HomePage({ go, query, setQuery }) {
-  const state = useAsync(() => getPublicSellerCards({ limit: 3 }), []);
+  const state = useAsync(() => getPublicSellerCards({ limit: 6 }), []);
   const sellers = state.data || [];
   const search = (type = "seller") => go(query.trim() ? "/explore?search=" + encodeURIComponent(query.trim()) + "&type=" + type : "/explore?type=" + type);
 
@@ -498,11 +386,9 @@ function HomePage({ go, query, setQuery }) {
                 ))}
               </div>
             </div>
-            <div className="neighbourhood-chips" aria-label="Explore Chennai neighbourhoods">
-              <span>EXPLORE BY AREA</span>
-              {["Adyar", "T. Nagar", "Anna Nagar", "Mylapore", "Velachery", "OMR"].map((area) => (
-                <button key={area} onClick={() => { setQuery(""); go("/explore?area=" + encodeURIComponent(area)); }}>{area}</button>
-              ))}
+            <div className="neighbourhood-chips" aria-label="Local discovery">
+              <span>LOOKING FOR A SELLER NEAR YOU?</span>
+              <button type="button" onClick={() => go("/explore")}>Browse local catalogues <ChevronRight size={15}/></button>
             </div>
             <div className="home-trust-row" aria-label="How NammaSpot works">
               <span><CheckCircle size={15}/> Discover sellers</span>
@@ -597,7 +483,7 @@ function ExplorePage({ go, query, setQuery, saved, toggleSave }) {
     <main className="page">
       <div className="page-title">
         <div className="eyebrow">{activeNear ? "NEARBY · " + activeNear.toUpperCase() : "DISCOVER"}</div>
-        <h1>{near ? "Discover local sellers." : "Find your next favourite."}</h1>
+        <h1>{activeNear ? "Discover local sellers." : "Find your next favourite."}</h1>
         <p>Find a local seller catalogue by business name, or search for a product.</p>
       </div>
 
@@ -630,7 +516,7 @@ function ExplorePage({ go, query, setQuery, saved, toggleSave }) {
             {cat}
           </button>
         ))}
-        <button className={near ? "active" : ""} onClick={() => go(near ? "/explore" : "/explore?near=Chennai")}>In Chennai</button>
+        
       </div>
 
       <RecentSellerStrip go={go}/>
@@ -665,7 +551,7 @@ function CategoriesPage({ go }) {
   return (
     <main className="page categories-page">
       <div className="page-title">
-        <div className="eyebrow">MADE AROUND US · CHENNAI</div>
+        <div className="eyebrow">BROWSE BY CATEGORY</div>
         <h1>Find your next favourite.</h1>
         <p>From home-baked treats to handmade treasures, discover the people and independent businesses bringing creativity to everyday life.</p>
       </div>
@@ -723,7 +609,7 @@ function SavedPage({ go, saved, toggleSave }) {
       <div className="page-title"><div className="eyebrow">YOUR NAMMASPOT</div><h1>Your saved favourites.</h1><p>Keep products and local seller catalogues in one place.</p></div>
       <div className="saved-tabs" role="tablist" aria-label="Saved items">
         <button type="button" role="tab" aria-selected={activeTab === "products"} className={activeTab === "products" ? "active" : ""} onClick={() => setActiveTab("products")}><Heart size={17} fill={activeTab === "products" ? "currentColor" : "none"}/> Saved Products <span>{savedProducts.length}</span></button>
-        <button type="button" role="tab" aria-selected={activeTab === "websites"} className={activeTab === "websites" ? "active" : ""} onClick={() => setActiveTab("websites")}><Store size={17}/> Saved Websites <span>{saved.length}</span></button>
+        <button type="button" role="tab" aria-selected={activeTab === "websites"} className={activeTab === "websites" ? "active" : ""} onClick={() => setActiveTab("websites")}><Store size={17}/> Saved Catalogues <span>{saved.length}</span></button>
       </div>
       {activeTab === "products" ? (
         savedProducts.length ? <div className="saved-product-grid">{savedProducts.map((item) => (
@@ -738,7 +624,7 @@ function SavedPage({ go, saved, toggleSave }) {
         state.loading ? <CardSkeletonRow detailed/> :
         state.error ? <ErrorState message={state.error}/> :
         sellers.length ? <div className="seller-list">{sellers.map((seller,index) => <SellerCard key={seller.id} seller={seller} index={index} go={go} toggleSave={toggleSave} saved detailed/>)}</div> :
-        <Empty title="No saved websites yet" text="Tap the heart on a seller card or seller catalogue to save it here." actionLabel="Explore sellers" onAction={() => go("/explore")}/>
+        <Empty title="No saved catalogues yet" text="Tap the heart on a seller card or seller catalogue to save it here." actionLabel="Explore sellers" onAction={() => go("/explore")}/>
       )}
     </main>
   );
@@ -757,7 +643,7 @@ function SellerCard({ seller, index=0, go, toggleSave, saved, onLike, detailed=f
         <div className="seller-card-top">
           <button className="seller-title-button" onClick={() => go("/s/" + seller.slug)}>
             <h3>{seller.name}</h3>
-            <p><MapPin size={14}/> {seller.location || "Chennai"}</p>
+            <p><MapPin size={14}/> {seller.location || "Location not added"}</p>
           </button>
           {onLike && <LikeButton compact count={seller.like_count} liked={seller.liked_by_me} onClick={onLike} label={seller.name}/> }
           {toggleSave && <button className={saved ? "save-button is-saved" : "save-button"} onClick={() => toggleSave(seller.id)} aria-label={saved ? "Remove saved seller" : "Save seller"}><Bookmark size={18} fill={saved ? "currentColor" : "none"}/></button>}
@@ -824,7 +710,7 @@ function SellerPage({ go, slug, saved, toggleSave }) {
               {seller.category} {seller.verified && "· VERIFIED"}
             </div>
             <h1>{seller.name}</h1>
-            <p className="profile-location"><MapPin size={16}/> {seller.location || seller.city || "Chennai"}</p>
+            <p className="profile-location"><MapPin size={16}/> {seller.location || seller.city || "Location not added"}</p>
             <p>{seller.description}</p>
             {(seller.opening_time || seller.closing_time) && <p><Clock size={16}/> {seller.opening_time || "Open"} – {seller.closing_time || "Close"}</p>}
             <div className="profile-actions">

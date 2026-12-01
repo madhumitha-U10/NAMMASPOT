@@ -5,7 +5,7 @@ import {
   Search, MapPin, Heart, Bookmark, Share2, Phone, MessageCircle, Plus,
   ArrowLeft, Menu, X, Store, ChevronRight, Home, Compass, Grid2X2,
   Sparkles, CheckCircle, LogIn, LogOut, LayoutDashboard, ShieldCheck,
-  Trash2, Pencil, SlidersHorizontal, ExternalLink, Clock, Send, AlertCircle, Eye, EyeOff, Bell
+  Trash2, Pencil, SlidersHorizontal, ExternalLink, Clock, Send, AlertCircle, Eye, EyeOff, Bell, BarChart3, QrCode, Tag
 } from "lucide-react";
 import "./styles.css";
 import "./microsite.css";
@@ -1144,8 +1144,10 @@ function DashboardPage({ go }) {
             <button type="button" className={tab==="overview"?"active":""} aria-current={tab==="overview"?"page":undefined} onClick={()=>{setTab("overview");setNavOpen(false);}}><Home size={17}/><span>Overview</span></button>
             <button type="button" className={tab==="products"?"active":""} aria-current={tab==="products"?"page":undefined} onClick={()=>{setTab("products");setNavOpen(false);}}><Grid2X2 size={17}/><span>My Catalogue</span></button>
             <button type="button" className={tab==="enquiries"?"active":""} aria-current={tab==="enquiries"?"page":undefined} onClick={()=>{setTab("enquiries");setNavOpen(false);}}><MessageCircle size={17}/><span>Enquiries</span>{enquiries.filter(item=>item.status==="new"||item.status==="pending").length>0&&<b>{enquiries.filter(item=>item.status==="new"||item.status==="pending").length}</b>}</button>
-            <button type="button" className={tab==="growth"?"active":""} aria-current={tab==="growth"?"page":undefined} onClick={()=>{setTab("growth");setNavOpen(false);}}><Sparkles size={17}/><span>Growth Tools</span></button>
-            <button type="button" className={tab==="profile"?"active":""} aria-current={tab==="profile"?"page":undefined} onClick={()=>{setTab("profile");setNavOpen(false);}}><Store size={17}/><span>My Profile</span></button>
+            <button type="button" className={tab==="profile"?"active":""} aria-current={tab==="profile"?"page":undefined} onClick={()=>{setTab("profile");setNavOpen(false);}}><Store size={17}/><span>My Shop Profile</span></button>
+            <button type="button" className={tab==="sharing"?"active":""} aria-current={tab==="sharing"?"page":undefined} onClick={()=>{setTab("sharing");setNavOpen(false);}}><QrCode size={17}/><span>Share My Shop</span></button>
+            <button type="button" className={tab==="insights"?"active":""} aria-current={tab==="insights"?"page":undefined} onClick={()=>{setTab("insights");setNavOpen(false);}}><BarChart3 size={17}/><span>Business Insights</span></button>
+            <button type="button" className={tab==="offers"?"active":""} aria-current={tab==="offers"?"page":undefined} onClick={()=>{setTab("offers");setNavOpen(false);}}><Tag size={17}/><span>Offers & Updates</span></button>
             <button type="button" className={tab==="notifications"?"active":""} aria-current={tab==="notifications"?"page":undefined} onClick={()=>{setTab("notifications");setNavOpen(false);}}><AlertCircle size={17}/><span>Notifications</span>{notifications.filter(n=>!n.read_at).length>0&&<b>{notifications.filter(n=>!n.read_at).length}</b>}</button>
           </nav>
           <div className="seller-workspace-sidebar-footer"><a href={"/s/"+seller.slug} target="_blank" rel="noreferrer"><ExternalLink size={15}/> View public shop</a><button type="button" onClick={()=>{signOut().then(()=>location.href="/");}}><LogOut size={15}/> Sign out</button></div>
@@ -1165,10 +1167,9 @@ function DashboardPage({ go }) {
           {tab==="profile" && <ProfileEditor seller={seller} categories={categories} onSaved={(next)=>setSeller((current)=>({...current,...next}))}/>}
           {tab==="products" && <ProductManager seller={seller} products={products} categories={categories} storageUsage={storageUsage} onStorageUsageChange={setStorageUsage} onChange={setProducts} advancedCatalogueEnabled={growthAccess.advanced_catalogue?.status==="approved"&&growthAccess.advanced_catalogue?.enabled} subcategories={catalogueSections} subcategoriesEnabled={growthAccess.subcategories?.status==="approved"&&growthAccess.subcategories?.enabled}/>}
           {tab==="enquiries" && <EnquiryManager enquiries={enquiries} onChange={setEnquiries} seller={seller}/>}
-          {tab==="growth" && <section className="dashboard-growth-stack">
-            <Suspense fallback={<p className="muted">Loading growth tools…</p>}><SellerGrowthSharing seller={seller} analytics={analytics}/></Suspense>
-            <Suspense fallback={<p className="muted">Loading feature access…</p>}><SellerFeatureAccess seller={seller} onAccessChange={setGrowthAccess} onSubcategoriesChange={setCatalogueSections}/></Suspense>
-          </section>}
+          {tab==="sharing" && <Suspense fallback={<p className="muted">Loading sharing tools…</p>}><SellerGrowthSharing seller={seller}/></Suspense>}
+          {tab==="insights" && <Suspense fallback={<p className="muted">Loading business insights…</p>}><SellerAnalyticsDashboard seller={seller} analytics={analytics} products={products} enquiries={enquiries} sellerLikes={sellerLikeCount}/></Suspense>}
+          {tab==="offers" && <Suspense fallback={<p className="muted">Loading offers and updates…</p>}><SellerFeatureAccess seller={seller} onAccessChange={setGrowthAccess} onSubcategoriesChange={setCatalogueSections}/></Suspense>}
         </section>
       </div>
     </main>
